@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172e38">
+<meta name="description" content="根据一页纸考研政治知识点手册制作的分科填空自测。">
+<title>一页纸 · 考研政治填空练习</title>
+<style>
+
+:root {
+  color-scheme:light;
+  --text:#182d34; --muted:#52646a; --green:#234f45; --dark:#172e38;
+  --border:#d7dcd6; --paper:#f7f7f3; --white:#fff; --light-green:#e2efea;
+  --error:#953e26; --serif:"Songti SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+h1,h2,h3,p,ol{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,a,select{touch-action:manipulation}
+button{cursor:pointer;border:1px solid #c9d4cd;border-radius:6px;background:#fff;padding:6px 12px;font-weight:600}
+button:hover:not(:disabled){border-color:#7c9b8c;background:#edf2ef}
+button:disabled{cursor:default;opacity:.46}
+:focus-visible{outline:3px solid #a95f27;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px}
+.wrap{width:min(100% - 64px,1126px);margin-inline:auto}
+.masthead{background:var(--dark);color:white}
+.mast-inner,.brand{display:flex;align-items:center}
+.mast-inner{min-height:64px;justify-content:space-between;gap:10px}
+.brand{gap:14px}
+.brand span:first-of-type{font:700 1.5rem/1 var(--serif);letter-spacing:.1em}
+.brand-detail{color:#f1f3f0;font-size:.9375rem}
+.book{width:21px;height:24px;border:2px solid #f5d0a0;border-left:5px double #f5d0a0;border-radius:3px;transform:rotate(-5deg)}
+.edition{font: .875rem Georgia,var(--serif);white-space:nowrap;letter-spacing:.09em;color:#f4ead8}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0 20px}
+.hero h1{font:700 clamp(1.8rem,4.4vw,2.75rem)/1.35 var(--serif);letter-spacing:.035em;margin-top:4px}
+.kicker{font-size:.875rem;color:#874528;font-weight:700;letter-spacing:.09em}
+#directory-open{white-space:nowrap;padding:8px 16px;min-height:40px}
+.panel{border:1px solid var(--border);border-radius:12px;background:var(--white)}
+.progress-panel{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:13px 19px;margin-bottom:20px}
+.progress-info{flex:1 1 280px;min-width:0;display:grid;gap:6px}
+.round-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 13px;font-size:.875rem;font-weight:600}
+.round-summary h2{font:700 1.2rem/1.4 var(--serif);margin-right:2px}
+#progress-label,.count,.question-position{font-variant-numeric:tabular-nums}
+progress{width:100%;height:6px;appearance:none;border:0;background:#e5ece6;border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e5ece6}
+progress::-webkit-progress-value{background:#467d71}
+progress::-moz-progress-bar{background:#467d71}
+.round-actions,.directory-filters{display:flex;flex-wrap:wrap;gap:7px}
+.round-actions button,.directory-filters button,.question-nav button,.dialog-head button{font-size:.875rem;min-height:36px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start;gap:24px}
+.sidebar{padding:16px 12px}
+.sidebar h2{font:700 .9375rem/1.65 var(--serif);margin:0 0 9px;padding-left:10px}
+#topics{display:grid;gap:3px}
+#topics button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid transparent;background:transparent;text-align:left;width:100%;padding:8px 10px;font-size:.9375rem}
+#topics button:hover{background:#edf2ef}
+#topics button[aria-pressed=true]{background:var(--light-green);color:#175747;border-color:#deebe3}
+.count{font-size:.875rem;white-space:nowrap;font-weight:400;color:var(--muted)}
+.topic-select{display:none}
+.quiz{border-top:4px solid #385d59;padding:23px clamp(18px,4vw,38px) 20px}
+.question-head,.question-nav,.answer-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.question-head{flex-wrap:wrap;border-bottom:1px solid #e0e3dc;padding-bottom:11px}
+.question-topic{font:700 clamp(1.16rem,2.6vw,1.42rem)/1.4 var(--serif)}
+.question-position,.question-mode{font-size:.875rem;color:var(--muted)}
+.question-meta{display:flex;align-items:center;gap:8px;margin-top:14px}
+.question-tag{color:#813f24;background:#f4e8dc;border-radius:4px;padding:1px 8px;font-size:.875rem;font-weight:700}
+.stem{font-size:clamp(1.08rem,2.3vw,1.26rem);line-height:1.85;margin:12px 0 16px;overflow-wrap:anywhere}
+.blank{display:inline-block;color:var(--green);border-bottom:1.5px solid #5b836e;padding:0 12px;line-height:1.4;margin:0 3px 2px;white-space:nowrap;font-size:.92em}
+.fields{display:grid;gap:9px}
+.field label{display:block;font-size:.875rem;font-weight:700;margin-bottom:4px}
+.field input{width:100%;background:#fbfcfa;border:1px solid #b9c9bc;border-radius:7px;padding:8px 12px;min-height:43px}
+.field input[readonly]{background:#f4f7f2}
+.field input[aria-invalid=true]{border-color:#ac5548}
+.field-status{font-size:.875rem;display:block;margin-top:4px;overflow-wrap:anywhere}
+.answer-actions{margin-top:14px;justify-content:flex-start;flex-wrap:wrap}
+.primary{background:var(--green);border-color:var(--green);color:#fff}
+.primary:hover:not(:disabled){background:var(--dark)}
+.feedback{margin-top:14px;background:#eef4ed;padding:12px 15px;border-radius:6px;border-left:3px solid #56816c}
+.feedback[data-wrong=true]{background:#fcf0eb;border-color:#a85b4b}
+.feedback h3{font-size:1rem;margin-bottom:4px}
+.reference,.end-note,#directory-legend,#storage-note{font-size:.875rem;color:var(--muted)}
+.reference,.end-note{margin-top:6px}
+.validation,.bad-text{color:var(--error)}
+.validation{margin-top:8px;font-size:.875rem}
+.good-text{color:#236349}
+.question-nav{border-top:1px solid var(--border);margin-top:17px;padding-top:12px}
+.empty{padding:8px 0 13px}
+.empty h2{font:700 1.3rem/1.5 var(--serif);margin-bottom:8px}
+.empty p{color:var(--muted);margin-bottom:12px}
+footer{display:flex;justify-content:space-between;gap:5px 14px;flex-wrap:wrap;color:var(--muted);font-size:.875rem;padding:10px 0 22px}
+dialog{width:min(660px,100% - 28px);max-height:85dvh;border:1px solid var(--border);border-radius:12px;padding:0;color:var(--text);box-shadow:0 16px 58px #172e3835}
+dialog::backdrop{background:#172e3870}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head{position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--border);background:white}
+.dialog-head h2{font:700 1.35rem/1.5 var(--serif)}
+.dialog-body{padding:14px 20px 20px}
+.directory-filters button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.directory-meta{margin:12px 0 7px}
+.directory-meta button{font-size:.875rem}
+.directory-section{border-top:1px solid var(--border);padding:10px 0}
+.directory-section h3{font-size:1rem;margin-bottom:7px}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(63px,1fr));gap:6px}
+.directory-grid button{font-size:.875rem;padding:6px 4px;min-height:39px;font-variant-numeric:tabular-nums}
+.directory-grid [data-result=right]{color:#22563e;background:#eaf4ea}
+.directory-grid [data-result=wrong]{color:var(--error);background:#fff0eb}
+.directory-grid [aria-current=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.dialog-empty{background:#f1f4ef;color:var(--muted);border-radius:6px;padding:11px 12px;margin-top:9px}
+.round-history{padding:0;list-style:none}
+.round-history li{border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:10px 0;font-size:.875rem}
+.round-history time{color:var(--muted);font-weight:400;display:inline-block;margin-left:8px}
+.round-history:not(:empty){margin-top:10px}
+.confirm-actions{justify-content:flex-end;margin-top:15px}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .mast-inner{min-height:54px}
+  .brand{gap:9px}
+  .brand-detail,.edition{font-size:.875rem}
+  .hero{padding:18px 0 13px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .sidebar{display:flex;align-items:center;gap:8px;padding:7px 10px}
+  .sidebar h2,#topics{display:none}
+  .topic-select{display:block}
+  label.topic-select{white-space:nowrap;color:var(--muted);font-size:.875rem}
+  select.topic-select{appearance:none;flex:1;min-width:0;border:1px solid var(--border);border-radius:5px;padding:5px 29px 5px 9px;background:#fff;background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);background-position:right 15px center,right 9px center;background-size:6px 6px;background-repeat:no-repeat}
+  .progress-panel{gap:9px;padding:11px 12px;margin-bottom:12px}
+  .round-summary{column-gap:8px}
+  .quiz{padding:15px 15px 14px}
+}
+@media(max-width:390px){
+  .hero{gap:8px}
+  .hero h1{font-size:1.52rem}
+  #directory-open{padding-inline:9px}
+  .brand span:first-of-type{font-size:1.25rem}
+  .round-actions button{padding-inline:8px}
+  .dialog-body,.dialog-head{padding-inline:13px}
+}
+
+
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <div class="brand"><i class="book" aria-hidden="true"></i><span>一页纸</span><span class="brand-detail">考研政治练习册</span></div>
+    <span class="edition">2027 研考</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="kicker">知识点手册 · 填空自测</p>
+      <h1 id="title">考研政治填空练习</h1>
+    </div>
+    <button type="button" id="directory-open" class="primary" aria-haspopup="dialog">题目目录</button>
+  </section>
+  <section class="progress-panel panel" aria-labelledby="round-title">
+    <div class="progress-info">
+      <div class="round-summary" aria-live="polite">
+        <h2 id="round-title"></h2>
+        <span id="progress-label"></span>
+        <span id="right-count" class="good-text"></span>
+        <span id="wrong-count" class="bad-text"></span>
+      </div>
+      <progress id="progress-bar" aria-label="本轮作答进度"></progress>
+    </div>
+    <div class="round-actions">
+      <button type="button" id="mistakes-open" aria-haspopup="dialog">本轮错题</button>
+      <button type="button" id="history-open" aria-haspopup="dialog">历轮记录</button>
+      <button type="button" id="end-open" aria-haspopup="dialog">结束本轮</button>
+    </div>
+  </section>
+  <div class="layout">
+    <aside class="panel sidebar">
+      <h2>练习专题</h2>
+      <nav id="topics" aria-label="练习专题"></nav>
+      <label class="topic-select" for="topic-select">练习专题</label>
+      <select id="topic-select" class="topic-select"></select>
+    </aside>
+    <section class="main-column" aria-label="作答区">
+      <article class="panel quiz" id="quiz"></article>
+      <footer><span>题目据《27考研政治一页纸·知识点手册》编写</span><a href="https://h1karixt.github.io/politics-quiz/">返回分类练习</a></footer>
+    </section>
+  </div>
+</main>
+<dialog id="directory" aria-labelledby="directory-title">
+  <div class="dialog-head"><h2 id="directory-title">题目目录</h2><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+  <div class="dialog-body">
+    <div class="directory-filters" id="directory-filters" aria-label="筛选题目">
+      <button type="button" data-filter="all">全部</button>
+      <button type="button" data-filter="todo">未答</button>
+      <button type="button" data-filter="wrong">本轮错题</button>
+    </div>
+    <div class="directory-meta">
+      <p id="directory-legend">○ 未答 · <span class="good-text">✓ 已答对</span> · <span class="bad-text">× 待订正</span></p>
+      <button type="button" id="practice-filtered" class="primary" hidden></button>
+    </div>
+    <div id="directory-body"></div>
+  </div>
+</dialog>
+<dialog id="history" aria-labelledby="history-title">
+  <div class="dialog-head"><h2 id="history-title">历轮记录</h2><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+  <div class="dialog-body">
+    <p id="storage-note">每轮按首次提交计分，记录保存在当前浏览器。</p>
+    <p class="dialog-empty" id="history-empty">还没有已结束的练习轮次。</p>
+    <ol class="round-history" id="history-list" reversed></ol>
+  </div>
+</dialog>
+<dialog id="end-round" aria-labelledby="end-title">
+  <div class="dialog-head"><h2 id="end-title">结束本轮</h2></div>
+  <div class="dialog-body">
+    <p id="end-summary"></p>
+    <p class="end-note">保存本轮成绩后，新一轮将从第 001 题开始。</p>
+    <form method="dialog" class="round-actions confirm-actions">
+      <button type="submit" autofocus>继续本轮</button>
+      <button type="button" id="confirm-end" class="primary">保存并开始新一轮</button>
+    </form>
+  </div>
+</dialog>
+<template id="question-template">
+  <div class="question-head">
+    <h2 class="question-topic"></h2>
+    <span class="question-position"></span>
+  </div>
+  <div class="question-meta"><span class="question-tag">填空题</span><span class="question-mode"></span></div>
+  <h3 class="stem" tabindex="-1"></h3>
+  <form class="answer-form" novalidate>
+    <div class="fields"></div>
+    <p class="validation" role="alert" hidden></p>
+    <div class="answer-actions">
+      <button type="submit" class="primary submit">提交答案</button>
+      <button type="button" class="retry" hidden>再做一次</button>
+    </div>
+  </form>
+  <section class="feedback" aria-live="polite" hidden>
+    <h3></h3><p class="explanation"></p><p class="reference"></p>
+  </section>
+  <div class="question-nav">
+    <button type="button" class="previous">上一题</button>
+    <button type="button" class="next">下一题</button>
+  </div>
+</template>
+<script>
+const questions = [
+  {
+    "id": 1,
+    "topic": "marx",
+    "page": "5",
+    "point": "001",
+    "stem": "马克思和恩格斯建立的第一个无产阶级政党是〔1〕。",
+    "answers": [
+      [
+        "共产主义者同盟"
+      ]
+    ],
+    "explanation": "这个组织是马克思、恩格斯开展早期无产阶级政党活动的重要平台。"
+  },
+  {
+    "id": 2,
+    "topic": "marx",
+    "page": "5",
+    "point": "002",
+    "stem": "马克思主义的本质属性是〔1〕，区别于其他理论的根本特征是〔2〕。",
+    "answers": [
+      [
+        "人民性"
+      ],
+      [
+        "实践性"
+      ]
+    ],
+    "explanation": "把「本质属性」和「根本特征」对应到两个不同的关键词。"
+  },
+  {
+    "id": 3,
+    "topic": "marx",
+    "page": "5",
+    "point": "003",
+    "stem": "政治上层建筑的核心是〔1〕。",
+    "answers": [
+      [
+        "国家政权"
+      ]
+    ],
+    "explanation": "政治上层建筑在上层建筑中占主导地位。"
+  },
+  {
+    "id": 4,
+    "topic": "marx",
+    "page": "5",
+    "point": "004",
+    "stem": "人的本质在其现实性上是〔1〕。",
+    "answers": [
+      [
+        "一切社会关系的总和"
+      ]
+    ],
+    "explanation": "这一论断把人的本质放在现实的社会关系中理解。"
+  },
+  {
+    "id": 5,
+    "topic": "marx",
+    "page": "5",
+    "point": "005",
+    "stem": "理解马克思主义政治经济学的枢纽是〔1〕。",
+    "answers": [
+      [
+        "劳动二重性理论",
+        "劳动二重性",
+        "劳动的二重性理论",
+        "劳动的二重性"
+      ]
+    ],
+    "explanation": "具体劳动和抽象劳动是生产商品的同一劳动的两个方面。"
+  },
+  {
+    "id": 6,
+    "topic": "marx",
+    "page": "5",
+    "point": "006",
+    "stem": "使社会主义由空想变为科学的两大理论基石是唯物史观和〔1〕。",
+    "answers": [
+      [
+        "剩余价值学说",
+        "剩余价值理论"
+      ]
+    ],
+    "explanation": "唯物史观揭示社会发展的一般规律，剩余价值学说揭示资本主义剥削的实质。"
+  },
+  {
+    "id": 7,
+    "topic": "marx",
+    "page": "5",
+    "point": "007",
+    "stem": "实践之所以能作为检验真理的唯一标准，在于它具有〔1〕。",
+    "answers": [
+      [
+        "直接现实性"
+      ]
+    ],
+    "explanation": "实践能把认识付诸实际，通过实际结果检验认识。"
+  },
+  {
+    "id": 8,
+    "topic": "marx",
+    "page": "6",
+    "point": "010",
+    "stem": "矛盾的斗争性寓于〔1〕之中。",
+    "answers": [
+      [
+        "同一性",
+        "矛盾的同一性"
+      ]
+    ],
+    "explanation": "相互排斥和相互依存是矛盾的两种基本属性。"
+  },
+  {
+    "id": 9,
+    "topic": "marx",
+    "page": "6",
+    "point": "011",
+    "stem": "马克思主义追求的根本价值目标是实现〔1〕。",
+    "answers": [
+      [
+        "人的自由全面的发展",
+        "人的自由全面发展",
+        "人的自由而全面的发展",
+        "人的自由而全面发展"
+      ]
+    ],
+    "explanation": "这个表述也用于理解共产主义社会的根本特征。"
+  },
+  {
+    "id": 10,
+    "topic": "marx",
+    "page": "6",
+    "point": "012",
+    "stem": "以客体自身的属性、关系和发展过程为反映内容，追求客体「是什么」的认识，属于〔1〕。",
+    "answers": [
+      [
+        "知识性认识"
+      ]
+    ],
+    "explanation": "评价性认识关注的是客体与主体之间的价值关系。"
+  },
+  {
+    "id": 11,
+    "topic": "marx",
+    "page": "6",
+    "point": "013",
+    "stem": "〔1〕的发表标志着马克思主义的公开问世。",
+    "answers": [
+      [
+        "共产党宣言"
+      ]
+    ],
+    "explanation": "这与《资本论》《反杜林论》等著作的地位应分别记忆。"
+  },
+  {
+    "id": 12,
+    "topic": "economy",
+    "page": "7",
+    "point": "016",
+    "stem": "资本主义工资的本质是〔1〕的价值或价格。",
+    "answers": [
+      [
+        "劳动力"
+      ]
+    ],
+    "explanation": "资本主义工资表现为劳动的报酬，其背后是资本家购买劳动力。"
+  },
+  {
+    "id": 13,
+    "topic": "economy",
+    "page": "7",
+    "point": "018",
+    "stem": "金融寡头在经济领域的主要控制形式是〔1〕，在政治领域则主要通过同政府的〔2〕控制国家机器。",
+    "answers": [
+      [
+        "参与制"
+      ],
+      [
+        "个人联合"
+      ]
+    ],
+    "explanation": "参与制依靠掌握股票控制企业，个人联合强调与政府人员的联系。"
+  },
+  {
+    "id": 14,
+    "topic": "economy",
+    "page": "8",
+    "point": "021",
+    "stem": "按资本周转方式的不同，生产资本可划分为〔1〕和〔2〕（先填厂房、设备等对应的资本，再填原料等对应的资本）。",
+    "answers": [
+      [
+        "固定资本"
+      ],
+      [
+        "流动资本"
+      ]
+    ],
+    "explanation": "这个分类取决于资本价值的周转方式。"
+  },
+  {
+    "id": 15,
+    "topic": "economy",
+    "page": "8",
+    "point": "022",
+    "stem": "社会再生产的核心问题是社会总产品的〔1〕问题。",
+    "answers": [
+      [
+        "实现"
+      ]
+    ],
+    "explanation": "社会总产品的实现包括价值补偿和实物补偿。"
+  },
+  {
+    "id": 16,
+    "topic": "economy",
+    "page": "8",
+    "point": "024",
+    "stem": "资本积累的唯一源泉是〔1〕。",
+    "answers": [
+      [
+        "剩余价值"
+      ]
+    ],
+    "explanation": "资本积累指剩余价值的资本化。"
+  },
+  {
+    "id": 17,
+    "topic": "economy",
+    "page": "8",
+    "point": "025",
+    "stem": "在私有制基础上，商品经济的基本矛盾是私人劳动与〔1〕的矛盾。",
+    "answers": [
+      [
+        "社会劳动"
+      ]
+    ],
+    "explanation": "商品生产者自行安排生产，其劳动的社会性还需要通过交换得到确认。"
+  },
+  {
+    "id": 18,
+    "topic": "economy",
+    "page": "9",
+    "point": "027",
+    "stem": "商品只标出价格时，货币执行〔1〕职能；顾客现场付钱买走商品时，货币执行〔2〕职能。",
+    "answers": [
+      [
+        "价值尺度"
+      ],
+      [
+        "流通手段"
+      ]
+    ],
+    "explanation": "标价是价值的货币表现，即时买卖则由货币媒介商品交换。"
+  },
+  {
+    "id": 19,
+    "topic": "economy",
+    "page": "9",
+    "point": "029",
+    "stem": "个别资本家率先改进技术，追求的是〔1〕；相关技术普及并使劳动力价值下降后，整个资本家阶级可以增加〔2〕。",
+    "answers": [
+      [
+        "超额剩余价值"
+      ],
+      [
+        "相对剩余价值"
+      ]
+    ],
+    "explanation": "前者来自个别价值低于社会价值；后者来自必要劳动时间缩短。"
+  },
+  {
+    "id": 20,
+    "topic": "economy",
+    "page": "9",
+    "point": "031",
+    "stem": "在生产中，通过具体劳动将原有价值转移到新产品中的是〔1〕。",
+    "answers": [
+      [
+        "不变资本"
+      ]
+    ],
+    "explanation": "不变资本以生产资料形式存在，可变资本则用来购买劳动力。"
+  },
+  {
+    "id": 21,
+    "topic": "economy",
+    "page": "10",
+    "point": "032",
+    "stem": "平均利润的形成，源于〔1〕的资本家之间的竞争。",
+    "answers": [
+      [
+        "不同生产部门",
+        "不同部门",
+        "各生产部门",
+        "各个生产部门"
+      ]
+    ],
+    "explanation": "资本会在部门间流动，推动部门间的利润率趋于平均。"
+  },
+  {
+    "id": 22,
+    "topic": "economy",
+    "page": "10–11",
+    "point": "034",
+    "stem": "原来工作日为 8 小时，必要劳动时间为 4 小时。工作日延长到 10 小时，必要劳动时间不变，新的剩余价值率为〔1〕%。（填数字）",
+    "answers": [
+      [
+        "150"
+      ]
+    ],
+    "explanation": "剩余劳动时间为 10−4＝6 小时。剩余价值率为 6÷4×100%＝150%。"
+  },
+  {
+    "id": 23,
+    "topic": "economy",
+    "page": "11",
+    "point": "035",
+    "stem": "列宁推行新经济政策后，农业领域用〔1〕取代了余粮收集制。",
+    "answers": [
+      [
+        "粮食税",
+        "粮食税制"
+      ]
+    ],
+    "explanation": "实行粮食税后，农民可以出售纳税后剩余的粮食。"
+  },
+  {
+    "id": 24,
+    "topic": "economy",
+    "page": "11",
+    "point": "036",
+    "stem": "1871 年的〔1〕是无产阶级夺取政权的第一次伟大尝试。",
+    "answers": [
+      [
+        "巴黎公社",
+        "巴黎公社革命"
+      ]
+    ],
+    "explanation": "巴黎公社以选举、撤换公职人员和限制薪酬等措施约束公权力。"
+  },
+  {
+    "id": 25,
+    "topic": "history",
+    "page": "12",
+    "point": "038",
+    "stem": "中国近代史上中国人民第一次大规模反侵略武装斗争是〔1〕。",
+    "answers": [
+      [
+        "三元里人民抗英斗争",
+        "三元里人民的抗英斗争",
+        "三元里抗英斗争",
+        "三元里抗英"
+      ]
+    ],
+    "explanation": "题眼是「第一次大规模」和「反侵略武装斗争」。"
+  },
+  {
+    "id": 26,
+    "topic": "history",
+    "page": "12",
+    "point": "040",
+    "stem": "洋务运动的指导思想概括为〔1〕。",
+    "answers": [
+      [
+        "中学为体西学为用",
+        "中体西用"
+      ]
+    ],
+    "explanation": "洋务派试图在维护原有制度的前提下引进西方技术。"
+  },
+  {
+    "id": 27,
+    "topic": "history",
+    "page": "13",
+    "point": "041",
+    "stem": "提出「师夷长技以制夷」的《海国图志》，作者是〔1〕。",
+    "answers": [
+      [
+        "魏源"
+      ]
+    ],
+    "explanation": "同一知识点还可对照林则徐的《四洲志》和郑观应的《盛世危言》。"
+  },
+  {
+    "id": 28,
+    "topic": "history",
+    "page": "13",
+    "point": "042",
+    "stem": "维新派与革命派论战的焦点，是要不要以革命手段推翻〔1〕。",
+    "answers": [
+      [
+        "清王朝",
+        "清朝",
+        "清政府",
+        "清朝统治",
+        "清王朝统治",
+        "清政府统治"
+      ]
+    ],
+    "explanation": "双方都关心国家前途，对采取革命还是改良存在分歧。"
+  },
+  {
+    "id": 29,
+    "topic": "history",
+    "page": "13",
+    "point": "044",
+    "stem": "五四运动的直接导火线是〔1〕。",
+    "answers": [
+      [
+        "巴黎和会上中国外交的失败",
+        "巴黎和会上中国外交失败",
+        "巴黎和会中国外交失败",
+        "中国在巴黎和会上的外交失败",
+        "中国在巴黎和会上的外交的失败",
+        "中国在巴黎和会上外交失败",
+        "巴黎和会外交失败",
+        "巴黎和会中国外交的失败"
+      ]
+    ],
+    "explanation": "这里考查直接触发事件，重点是巴黎和会上的外交失败。"
+  },
+  {
+    "id": 30,
+    "topic": "history",
+    "page": "14–15",
+    "point": "049",
+    "stem": "标志着中国新民主主义革命开端的历史事件是〔1〕。",
+    "answers": [
+      [
+        "五四运动",
+        "五四爱国运动"
+      ]
+    ],
+    "explanation": "区分新旧民主主义革命时，还要关注领导权掌握在哪个阶级手中。"
+  },
+  {
+    "id": 31,
+    "topic": "history",
+    "page": "15–16",
+    "point": "054",
+    "stem": "党对军队的绝对领导发端于南昌起义，奠基于〔1〕，定型于古田会议。",
+    "answers": [
+      [
+        "三湾改编",
+        "三湾村改编"
+      ]
+    ],
+    "explanation": "三湾改编从组织上确立了党对军队的领导，其中一项关键制度是支部建在连上。"
+  },
+  {
+    "id": 32,
+    "topic": "history",
+    "page": "16",
+    "point": "055",
+    "stem": "中国从局部抗战进入全民族抗战的标志性事件是〔1〕。",
+    "answers": [
+      [
+        "七七事变",
+        "卢沟桥事变"
+      ]
+    ],
+    "explanation": "九一八事变通常对应局部抗战的开始，七七事变则对应全民族抗战的开始。"
+  },
+  {
+    "id": 33,
+    "topic": "history",
+    "page": "16",
+    "point": "058",
+    "stem": "抗日民族统一战线的策略总方针是发展进步势力、〔1〕、孤立顽固势力。",
+    "answers": [
+      [
+        "争取中间势力"
+      ]
+    ],
+    "explanation": "「争取」对应民族资产阶级、开明绅士和地方实力派等中间势力。"
+  },
+  {
+    "id": 34,
+    "topic": "history",
+    "page": "17",
+    "point": "059",
+    "stem": "延安整风最主要的任务是反对〔1〕以整顿学风。",
+    "answers": [
+      [
+        "主观主义"
+      ]
+    ],
+    "explanation": "整风的重点是教条主义，题干问的是整顿学风要反对哪类思想作风。"
+  },
+  {
+    "id": 35,
+    "topic": "history",
+    "page": "18",
+    "point": "066",
+    "stem": "「一五」计划在经济建设上强调集中主要力量发展〔1〕。",
+    "answers": [
+      [
+        "重工业"
+      ]
+    ],
+    "explanation": "这样安排旨在奠定国家工业化和国防现代化的初步基础。"
+  },
+  {
+    "id": 36,
+    "topic": "history",
+    "page": "20",
+    "point": "077",
+    "stem": "抗日战争时期，抗日根据地实行的土地政策是〔1〕。",
+    "answers": [
+      [
+        "减租减息",
+        "地主减租减息农民交租交息",
+        "地主减租减息农民交租交息政策"
+      ]
+    ],
+    "explanation": "可对照解放战争时期向「耕者有其田」政策的转变。"
+  },
+  {
+    "id": 37,
+    "topic": "theory",
+    "page": "18",
+    "point": "068",
+    "stem": "农业的社会主义改造遵循〔1〕、典型示范和国家帮助的原则。",
+    "answers": [
+      [
+        "自愿互利"
+      ]
+    ],
+    "explanation": "此处考原则。农业社会主义改造的方针是积极领导、稳步前进。"
+  },
+  {
+    "id": 38,
+    "topic": "theory",
+    "page": "19",
+    "point": "069",
+    "stem": "我国对资本主义工商业进行社会主义改造时实行〔1〕政策。",
+    "answers": [
+      [
+        "和平赎买",
+        "和平赎买政策"
+      ]
+    ],
+    "explanation": "公私合营等做法服务于逐步实现这一改造。"
+  },
+  {
+    "id": 39,
+    "topic": "theory",
+    "page": "19",
+    "point": "072",
+    "stem": "邓小平理论的精髓是〔1〕。",
+    "answers": [
+      [
+        "解放思想实事求是"
+      ]
+    ],
+    "explanation": "这一理论回答了什么是社会主义、怎样建设社会主义的问题。"
+  },
+  {
+    "id": 40,
+    "topic": "theory",
+    "page": "19",
+    "point": "073",
+    "stem": "社会主义初级阶段基本路线以经济建设为中心，两个基本点依次是坚持〔1〕、坚持〔2〕。",
+    "answers": [
+      [
+        "四项基本原则"
+      ],
+      [
+        "改革开放"
+      ]
+    ],
+    "explanation": "基本路线的核心内容通常概括为「一个中心、两个基本点」。"
+  },
+  {
+    "id": 41,
+    "topic": "theory",
+    "page": "20",
+    "point": "074",
+    "stem": "南方谈话指出，计划和市场都是〔1〕。",
+    "answers": [
+      [
+        "经济手段"
+      ]
+    ],
+    "explanation": "计划多一点或市场多一点，无法作为区分社会主义与资本主义的本质标准。"
+  },
+  {
+    "id": 42,
+    "topic": "theory",
+    "page": "21",
+    "point": "080",
+    "stem": "「两个结合」指把马克思主义基本原理同中国具体实际相结合、同〔1〕相结合。",
+    "answers": [
+      [
+        "中华优秀传统文化"
+      ]
+    ],
+    "explanation": "两个「结合」分别着眼于中国的具体实际和中华优秀传统文化。"
+  },
+  {
+    "id": 43,
+    "topic": "theory",
+    "page": "22",
+    "point": "083",
+    "stem": "毛泽东在哪篇著作中提出「没有调查，没有发言权」？〔1〕。",
+    "answers": [
+      [
+        "反对本本主义"
+      ]
+    ],
+    "explanation": "这篇著作把调查研究与克服教条主义联系起来。"
+  },
+  {
+    "id": 44,
+    "topic": "theory",
+    "page": "23",
+    "point": "084",
+    "stem": "新民主主义的经济纲领中，对民族工商业的政策是〔1〕。",
+    "answers": [
+      [
+        "保护民族工商业",
+        "保护"
+      ]
+    ],
+    "explanation": "同一纲领还包括没收地主阶级的土地归农民、没收官僚资本归新民主主义国家。"
+  },
+  {
+    "id": 45,
+    "topic": "theory",
+    "page": "23",
+    "point": "085",
+    "stem": "《论十大关系》围绕一个基本方针，即调动一切积极因素为〔1〕服务。",
+    "answers": [
+      [
+        "社会主义"
+      ]
+    ],
+    "explanation": "这一论述体现了以苏为鉴、探索适合中国情况的社会主义建设道路的思路。"
+  },
+  {
+    "id": 46,
+    "topic": "theory",
+    "page": "24",
+    "point": "088",
+    "stem": "中国共产党在中国革命中战胜敌人的三个法宝是统一战线、武装斗争和〔1〕。",
+    "answers": [
+      [
+        "党的建设",
+        "党建"
+      ]
+    ],
+    "explanation": "这一概括见于《〈共产党人〉发刊词》。"
+  },
+  {
+    "id": 47,
+    "topic": "theory",
+    "page": "24",
+    "point": "090",
+    "stem": "毛泽东思想活的灵魂包括实事求是、群众路线和〔1〕。",
+    "answers": [
+      [
+        "独立自主"
+      ]
+    ],
+    "explanation": "可把这三个方面与党的三大优良作风分别记忆。"
+  },
+  {
+    "id": 48,
+    "topic": "meeting",
+    "page": "26",
+    "point": "092",
+    "stem": "第一次明确提出反帝反封建民主革命纲领的党的全国代表大会是〔1〕。",
+    "answers": [
+      [
+        "中共二大",
+        "党的二大",
+        "中国共产党第二次全国代表大会",
+        "中共第二次全国代表大会",
+        "二大"
+      ]
+    ],
+    "explanation": "中共二大于 1922 年召开，提出了党的民主革命纲领。"
+  },
+  {
+    "id": 49,
+    "topic": "meeting",
+    "page": "26",
+    "point": "092",
+    "stem": "1924 年，标志第一次国共合作正式形成的会议是〔1〕。",
+    "answers": [
+      [
+        "国民党一大",
+        "中国国民党第一次全国代表大会",
+        "国民党第一次全国代表大会",
+        "国民一大"
+      ]
+    ],
+    "explanation": "这次大会对三民主义作了新的解释。"
+  },
+  {
+    "id": 50,
+    "topic": "meeting",
+    "page": "26",
+    "point": "092",
+    "stem": "遵义会议集中解决了具有决定意义的〔1〕问题和〔2〕问题（先填与作战有关的，再填与领导机构有关的）。",
+    "answers": [
+      [
+        "军事"
+      ],
+      [
+        "组织"
+      ]
+    ],
+    "explanation": "遵义会议是党的历史上一个生死攸关的转折点。"
+  },
+  {
+    "id": 51,
+    "topic": "meeting",
+    "page": "26",
+    "point": "092",
+    "stem": "制定《抗日救国十大纲领》、标志党的全面抗战路线正式形成的会议是〔1〕。",
+    "answers": [
+      [
+        "洛川会议",
+        "中共中央政治局洛川会议"
+      ]
+    ],
+    "explanation": "大会强调把已经发动的抗战发展为全面的全民族抗战。"
+  },
+  {
+    "id": 52,
+    "topic": "meeting",
+    "page": "27",
+    "point": "093",
+    "stem": "1945 年，〔1〕把毛泽东思想确立为党的指导思想并写入党章。",
+    "answers": [
+      [
+        "中共七大",
+        "党的七大",
+        "中国共产党第七次全国代表大会",
+        "中共第七次全国代表大会",
+        "七大"
+      ]
+    ],
+    "explanation": "同一次大会还概括了党的三大优良作风。"
+  },
+  {
+    "id": 53,
+    "topic": "meeting",
+    "page": "27",
+    "point": "093",
+    "stem": "1949 年，〔1〕指出党的工作重心必须由农村转移到城市。",
+    "answers": [
+      [
+        "七届二中全会",
+        "中共七届二中全会",
+        "党的七届二中全会",
+        "七届二中",
+        "中国共产党第七届中央委员会第二次全体会议"
+      ]
+    ],
+    "explanation": "「两个务必」也在这次全会上提出。"
+  },
+  {
+    "id": 54,
+    "topic": "meeting",
+    "page": "28",
+    "point": "094",
+    "stem": "党的〔1〕作出了把工作重点转移到社会主义现代化建设上来和实行改革开放的战略决策。",
+    "answers": [
+      [
+        "十一届三中全会",
+        "中共十一届三中全会",
+        "党的十一届三中全会",
+        "十一届三中",
+        "中国共产党第十一届中央委员会第三次全体会议"
+      ]
+    ],
+    "explanation": "会议召开于 1978 年，是改革开放和社会主义现代化建设新时期的重要起点。"
+  },
+  {
+    "id": 55,
+    "topic": "meeting",
+    "page": "28",
+    "point": "094",
+    "stem": "党的十四大明确，我国经济体制改革的目标是建立〔1〕体制。",
+    "answers": [
+      [
+        "社会主义市场经济",
+        "社会主义市场经济体制"
+      ]
+    ],
+    "explanation": "南方谈话和党的十四大推动改革进入新的阶段。"
+  },
+  {
+    "id": 56,
+    "topic": "modern",
+    "page": "29",
+    "point": "095",
+    "stem": "全面建设社会主义现代化国家的首要任务是〔1〕。",
+    "answers": [
+      [
+        "高质量发展",
+        "推动高质量发展"
+      ]
+    ],
+    "explanation": "本题考查高质量发展在全面建设社会主义现代化国家中的定位。"
+  },
+  {
+    "id": 57,
+    "topic": "modern",
+    "page": "29",
+    "point": "096",
+    "stem": "新发展格局以〔1〕为主体，国内国际双循环相互促进。",
+    "answers": [
+      [
+        "国内大循环"
+      ]
+    ],
+    "explanation": "主体是国内大循环，双循环之间相互促进。"
+  },
+  {
+    "id": 58,
+    "topic": "modern",
+    "page": "29",
+    "point": "096",
+    "stem": "构建新发展格局的战略基点是〔1〕。",
+    "answers": [
+      [
+        "扩大内需",
+        "扩大国内需求"
+      ]
+    ],
+    "explanation": "手册同时把满足国内需求列为基本立足点，注意区分题目所问的定位。"
+  },
+  {
+    "id": 59,
+    "topic": "modern",
+    "page": "29",
+    "point": "096",
+    "stem": "构建新发展格局的关键在于〔1〕。",
+    "answers": [
+      [
+        "经济循环畅通无阻",
+        "经济循环的畅通无阻",
+        "经济循环畅通"
+      ]
+    ],
+    "explanation": "这里问的是循环运行本身的状态。"
+  },
+  {
+    "id": 60,
+    "topic": "modern",
+    "page": "29",
+    "point": "097",
+    "stem": "在全面依法治国的各环节中，〔1〕是前提，〔2〕是基础。",
+    "answers": [
+      [
+        "科学立法"
+      ],
+      [
+        "全民守法"
+      ]
+    ],
+    "explanation": "立法提供规范依据，全民守法为法治实践提供社会基础。"
+  },
+  {
+    "id": 61,
+    "topic": "modern",
+    "page": "29",
+    "point": "099",
+    "stem": "在权利保障体系中，〔1〕是最后防线。",
+    "answers": [
+      [
+        "司法保障",
+        "司法保护"
+      ]
+    ],
+    "explanation": "司法可在权利受到侵害时提供救济。"
+  },
+  {
+    "id": 62,
+    "topic": "modern",
+    "page": "29",
+    "point": "100",
+    "stem": "不同规范发生冲突时优先适用法律，体现了法律的〔1〕。",
+    "answers": [
+      [
+        "优先适用性",
+        "优先适用"
+      ]
+    ],
+    "explanation": "可与法律的普遍适用性、不可违反性对照记忆。"
+  }
+];
+
+const topicNames = {
+  all: "全部专题",
+  marx: "马原基础",
+  economy: "政经与科学社会主义",
+  history: "中国近现代史纲",
+  theory: "毛泽东思想与中特理论",
+  meeting: "重要会议",
+  modern: "新发展与法治"
+};
+const get = id => document.getElementById(id);
+const quiz = get("quiz");
+const storageKey = "yiyezhi-politics27-fill-v1";
+let saved;
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey));
+} catch {
+  get("storage-note").textContent = "当前浏览器无法保存进度";
+}
+const state = {
+  topic: Object.hasOwn(topicNames, saved?.topic) ? saved.topic : "all",
+  mode: ["all", "todo", "wrong"].includes(saved?.mode) ? saved.mode : "all",
+  current: saved ? saved.current : 1,
+  attempts: saved?.attempts ?? {},
+  history: Array.isArray(saved?.history) ? saved.history : [],
+  drafts: saved?.drafts ?? {},
+  editing: saved?.editing ?? {},
+  finished: saved?.finished === true
+};
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    get("storage-note").textContent = "当前浏览器无法保存进度";
+  }
+}
+
+function normalize(value) {
+  return value.normalize("NFKC").toLowerCase().replace(/[\p{P}\p{Z}\s]/gu, "");
+}
+
+function element(tag, text, className) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (className) item.className = className;
+  return item;
+}
+
+function scope(topic = state.topic) {
+  return topic === "all" ? questions : questions.filter(question => question.topic === topic);
+}
+
+function candidates(items = scope()) {
+  if (state.mode === "todo") return items.filter(question => !state.attempts[question.id]);
+  if (state.mode === "wrong") return items.filter(question => state.attempts[question.id]?.latest === false);
+  return items;
+}
+
+function selectQuestion(question, autoRetry) {
+  state.current = question?.id ?? null;
+  state.finished = false;
+  if (autoRetry && question && state.mode === "wrong" && state.attempts[question.id]?.latest === false) {
+    state.editing[question.id] = true;
+  }
+}
+
+function selectTopic(topic) {
+  if (state.topic === topic) return;
+  state.topic = topic;
+  selectQuestion(candidates()[0], true);
+  render();
+}
+
+function selectMode(mode, force = false) {
+  if (state.mode === mode && !force) return;
+  state.mode = mode;
+  const items = candidates();
+  const start = mode === "all"
+    ? items.find(question => question.id === state.current) ?? items.find(question => !state.attempts[question.id]) ?? items[0]
+    : items[0];
+  selectQuestion(start, true);
+  render(true);
+}
+
+function roundSummary() {
+  const submitted = questions.map(question => state.attempts[question.id]).filter(Boolean);
+  const right = submitted.filter(attempt => attempt.first).length;
+  return { answered: submitted.length, right, wrong: submitted.length - right };
+}
+
+function updateProgress() {
+  const { answered, right, wrong } = roundSummary();
+  get("round-title").textContent = "第 " + (state.history.length + 1) + " 轮";
+  get("progress-label").textContent = "已答 " + answered + " / " + questions.length;
+  get("progress-bar").max = questions.length;
+  get("progress-bar").value = answered;
+  get("right-count").textContent = "答对 " + right + " 题";
+  get("wrong-count").textContent = "答错 " + wrong + " 题";
+  get("end-open").disabled = answered === 0;
+  for (const button of get("topics").children) {
+    const id = button.dataset.topic;
+    const total = scope(id);
+    button.setAttribute("aria-pressed", id === state.topic);
+    button.querySelector(".count").textContent = total.filter(question => state.attempts[question.id]).length + "/" + total.length;
+  }
+  get("topic-select").value = state.topic;
+}
+
+function renderEmpty(focus) {
+  const items = scope();
+  const remaining = items.filter(question => !state.attempts[question.id]).length;
+  const mistakes = items.filter(question => state.attempts[question.id]?.latest === false).length;
+  const title = state.mode === "wrong"
+    ? "没有待订正的错题"
+    : state.mode === "todo" && remaining === 0
+      ? "未答题已做完"
+      : "练习进度";
+  const panel = element("div", "", "empty");
+  const heading = element("h2", title);
+  heading.tabIndex = -1;
+  panel.append(heading, element("p", "已提交 " + (items.length - remaining) + " / " + items.length + " 题，待订正 " + mistakes + " 题。"));
+  const actions = element("div", "", "answer-actions");
+  const choices = [
+    ["todo", "继续未答题", remaining > 0],
+    ["wrong", "订正错题", mistakes > 0],
+    ["all", "查看全部题目", true]
+  ];
+  for (const [mode, label, visible] of choices) {
+    if (!visible) continue;
+    const button = element("button", label, actions.childElementCount === 0 ? "primary" : "");
+    button.type = "button";
+    button.addEventListener("click", () => selectMode(mode, true));
+    actions.append(button);
+  }
+  panel.append(actions);
+  quiz.replaceChildren(panel);
+  if (focus) heading.focus();
+}
+
+function renderQuestion(question, items, focus) {
+  const fragment = get("question-template").content.cloneNode(true);
+  const find = selector => fragment.querySelector(selector);
+  const attempt = state.attempts[question.id];
+  const locked = Boolean(attempt && !state.editing[question.id]);
+  const stem = find(".stem");
+  find(".question-topic").textContent = topicNames[question.topic];
+  find(".question-position").textContent = "第 " + numberLabel(question.id) + " 题 / 共 " + questions.length + " 题";
+  const mode = find(".question-mode");
+  mode.textContent = {all: "", todo: "未答题练习", wrong: "错题重练"}[state.mode];
+  mode.hidden = !mode.textContent;
+  question.stem.split(/(〔\d+〕)/).forEach((part, index) => {
+    if (index % 2) stem.append(element("span", part.slice(1, -1), "blank"));
+    else stem.append(document.createTextNode(part));
+  });
+
+  const fields = find(".fields");
+  const form = find(".answer-form");
+  const validation = find(".validation");
+  const inputs = question.answers.map((answers, index) => {
+    const field = element("div", "", "field");
+    const label = element("label", "第 " + (index + 1) + " 空");
+    const input = document.createElement("input");
+    input.id = "blank-input-" + index;
+    label.htmlFor = input.id;
+    input.type = "text";
+    input.placeholder = "输入关键词";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.maxLength = 140;
+    input.value = locked ? attempt.values[index] : state.drafts[question.id]?.[index] ?? "";
+    input.readOnly = locked;
+    field.append(label, input);
+    if (locked) {
+      const correct = attempt.matches[index];
+      if (!correct) input.setAttribute("aria-invalid", "true");
+      const result = element("span", correct ? "✓ 正确" : "× 参考答案：" + answers[0], "field-status " + (correct ? "good-text" : "bad-text"));
+      result.id = "blank-result-" + index;
+      input.setAttribute("aria-describedby", result.id);
+      field.append(result);
+    }
+    input.addEventListener("input", () => {
+      state.drafts[question.id] = inputs.map(item => item.value);
+      input.removeAttribute("aria-invalid");
+      validation.hidden = true;
+      save();
+    });
+    fields.append(field);
+    return input;
+  });
+
+  const submit = find(".submit");
+  const retry = find(".retry");
+  const feedback = find(".feedback");
+  submit.hidden = locked;
+  retry.hidden = !locked;
+  retry.addEventListener("click", () => {
+    state.editing[question.id] = true;
+    delete state.drafts[question.id];
+    render();
+    quiz.querySelector("input").focus();
+  });
+  if (locked) {
+    const matched = attempt.matches.filter(Boolean).length;
+    feedback.hidden = false;
+    feedback.dataset.wrong = String(!attempt.latest);
+    feedback.querySelector("h3").textContent = attempt.latest
+      ? "全部答对"
+      : "答对 " + matched + " / " + question.answers.length + " 空";
+    feedback.querySelector(".explanation").textContent = question.explanation;
+    feedback.querySelector(".reference").textContent = "手册第 " + question.page + " 页 · 知识点 " + question.point;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (locked) return;
+    const values = inputs.map(input => input.value.trim());
+    const missing = values.findIndex(value => !normalize(value));
+    if (missing !== -1) {
+      validation.hidden = false;
+      validation.textContent = "请先填写第 " + (missing + 1) + " 空。";
+      inputs[missing].setAttribute("aria-invalid", "true");
+      inputs[missing].focus();
+      return;
+    }
+    const matches = question.answers.map((answers, index) => answers.some(answer => normalize(answer) === normalize(values[index])));
+    const latest = matches.every(Boolean);
+    state.attempts[question.id] = {first: attempt?.first ?? latest, latest, matches, values};
+    delete state.editing[question.id];
+    delete state.drafts[question.id];
+    render();
+    const result = quiz.querySelector(".feedback h3");
+    result.tabIndex = -1;
+    result.focus();
+  });
+
+  const previous = find(".previous");
+  const next = find(".next");
+  const before = items.findLast(item => item.id < question.id);
+  const after = items.find(item => item.id > question.id);
+  previous.disabled = !before;
+  previous.addEventListener("click", () => {
+    selectQuestion(before, true);
+    render(true);
+  });
+  next.textContent = after ? "下一题" : "查看进度";
+  next.addEventListener("click", () => {
+    if (after) selectQuestion(after, true);
+    else state.finished = true;
+    render(true);
+  });
+
+  quiz.replaceChildren(fragment);
+  if (focus) stem.focus();
+}
+
+function render(focus = false) {
+  updateProgress();
+  const items = candidates();
+  const question = scope().find(item => item.id === state.current);
+  if (!state.finished && question) renderQuestion(question, items, focus);
+  else renderEmpty(focus);
+  save();
+}
+
+let directoryFilter = "all";
+const numberLabel = id => String(id).padStart(3, "0");
+const directoryLabels = {all: "全部", todo: "未答", wrong: "本轮错题"};
+
+function directoryMatches(question, filter) {
+  const attempt = state.attempts[question.id];
+  if (filter === "todo") return !attempt;
+  if (filter === "wrong") return Boolean(attempt && (!attempt.first || !attempt.latest));
+  return true;
+}
+
+function renderDirectory() {
+  const body = get("directory-body");
+  body.replaceChildren();
+  for (const button of get("directory-filters").children) {
+    const filter = button.dataset.filter;
+    button.textContent = directoryLabels[filter] + " " + questions.filter(question => directoryMatches(question, filter)).length;
+    button.setAttribute("aria-pressed", filter === directoryFilter);
+  }
+  get("directory-legend").hidden = directoryFilter !== "all";
+  const practice = get("practice-filtered");
+  const practicePool = directoryFilter === "wrong"
+    ? questions.filter(question => state.attempts[question.id]?.latest === false)
+    : questions.filter(question => !state.attempts[question.id]);
+  practice.hidden = directoryFilter === "all" || practicePool.length === 0;
+  practice.textContent = directoryFilter === "wrong" ? "重练待订正题" : "开始练未答题";
+  for (const [topic, label] of Object.entries(topicNames)) {
+    if (topic === "all") continue;
+    const items = scope(topic).filter(question => directoryMatches(question, directoryFilter));
+    if (!items.length) continue;
+    const group = element("section", "", "directory-section");
+    const grid = element("div", "", "directory-grid");
+    group.append(element("h3", label + " · " + items.length + " 题"), grid);
+    for (const question of items) {
+      const attempt = state.attempts[question.id];
+      const status = !attempt ? "未答" : !attempt.latest ? "待订正" : attempt.first ? "已答对" : "已订正";
+      const marker = !attempt ? " ○" : attempt.latest ? " ✓" : " ×";
+      const number = numberLabel(question.id);
+      const button = element("button", number + marker);
+      button.type = "button";
+      button.dataset.result = !attempt ? "" : attempt.latest ? "right" : "wrong";
+      button.setAttribute("aria-label", "第 " + number + " 题，" + status);
+      if (question.id === state.current && !state.finished) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", () => {
+        if (state.topic !== "all") state.topic = question.topic;
+        state.mode = directoryFilter === "todo" ? "todo" : "all";
+        selectQuestion(question, false);
+        get("directory").close();
+        render(true);
+      });
+      grid.append(button);
+    }
+    body.append(group);
+  }
+  if (!body.childElementCount) {
+    const message = directoryFilter === "wrong" ? "本轮暂无错题。" : "本轮题目已全部作答。";
+    body.append(element("p", message, "dialog-empty"));
+  }
+}
+
+function openDirectory(filter) {
+  directoryFilter = filter;
+  renderDirectory();
+  const dialog = get("directory");
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function showHistory() {
+  const list = get("history-list");
+  list.replaceChildren();
+  const format = new Intl.DateTimeFormat("zh-CN", {dateStyle: "medium", timeStyle: "short"});
+  state.history.forEach((round, index) => {
+    const li = element("li", "");
+    const heading = element("strong", "第 " + (index + 1) + " 轮");
+    const time = element("time", format.format(new Date(round.endedAt)));
+    time.dateTime = round.endedAt;
+    heading.append(time);
+    const score = element("div", "");
+    score.append(
+      element("span", "答错 " + round.wrong + " 题", "bad-text"),
+      document.createTextNode(" · 答对 " + round.right + " · 已答 " + round.answered + " / " + questions.length)
+    );
+    li.append(heading, score);
+    list.prepend(li);
+  });
+  get("history-empty").hidden = state.history.length > 0;
+  get("history").showModal();
+}
+
+function confirmRound() {
+  const {answered, right, wrong} = roundSummary();
+  if (!answered) return;
+  get("end-summary").textContent = "第 " + (state.history.length + 1) + " 轮已答 " + answered
+    + " 题，答对 " + right + " 题，答错 " + wrong + " 题。";
+  get("end-round").showModal();
+}
+
+function endRound() {
+  const summary = roundSummary();
+  if (!summary.answered) return;
+  state.history.push({...summary, endedAt: new Date().toISOString()});
+  state.topic = "all";
+  state.mode = "all";
+  state.attempts = {};
+  state.drafts = {};
+  state.editing = {};
+  selectQuestion(questions[0], false);
+  get("end-round").close();
+  render(true);
+}
+
+for (const [topic, label] of Object.entries(topicNames)) {
+  const button = element("button", "");
+  button.type = "button";
+  button.dataset.topic = topic;
+  button.append(element("span", label), element("span", "", "count"));
+  button.addEventListener("click", () => selectTopic(topic));
+  get("topics").append(button);
+  get("topic-select").append(new Option(label, topic));
+}
+get("topic-select").addEventListener("change", event => selectTopic(event.target.value));
+get("directory-open").addEventListener("click", () => openDirectory("all"));
+get("mistakes-open").addEventListener("click", () => openDirectory("wrong"));
+get("directory-filters").addEventListener("click", event => {
+  const filter = event.target.closest("button[data-filter]");
+  if (!filter) return;
+  directoryFilter = filter.dataset.filter;
+  renderDirectory();
+});
+get("practice-filtered").addEventListener("click", () => {
+  get("directory").close();
+  state.topic = "all";
+  selectMode(directoryFilter, true);
+});
+get("history-open").addEventListener("click", showHistory);
+get("end-open").addEventListener("click", confirmRound);
+get("confirm-end").addEventListener("click", endRound);
+render();
+
+</script>
+</body>
+</html>
